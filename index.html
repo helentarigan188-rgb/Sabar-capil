@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SABAR - E-Antrean Premium Disdukcapil</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body { font-family: 'Poppins', sans-serif; }
+    </style>
+</head>
+<body class="bg-slate-50 min-h-screen flex flex-col justify-between">
+
+    <nav class="bg-gradient-to-r from-blue-900 via-blue-800 to-indigo-900 text-white shadow-lg px-6 py-4 flex justify-between items-center border-b border-blue-700/50">
+        <div class="flex items-center space-x-3.5">
+            <div class="bg-white/10 backdrop-blur-md text-white p-2.5 rounded-2xl font-bold text-xl shadow-inner border border-white/20 flex items-center transform hover:rotate-6 transition-transform">
+                <i class="fa-solid fa-id-card text-blue-400"></i>
+            </div>
+            <div>
+                <span class="font-extrabold block tracking-wider text-xl bg-gradient-to-r from-white to-blue-200 bg-clip-text text-transparent">SABAR</span>
+                <span class="text-[11px] text-blue-200/90 font-medium tracking-wide">Sistem Antrean Digital Disdukcapil</span>
+            </div>
+        </div>
+        <div class="bg-black/20 px-4 py-1.5 rounded-xl border border-white/10 text-right hidden sm:block">
+            <p id="live-time" class="font-mono text-sm font-bold text-emerald-400 tracking-wider">00:00:00</p>
+            <p class="text-[9px] text-blue-200 font-bold tracking-widest text-center uppercase">System Live</p>
+        </div>
+    </nav>
+
+    <main class="container mx-auto p-4 md:p-8 max-w-6xl flex-1 grid grid-cols-1 lg:grid-cols-3 gap-8">
+        
+        <div class="lg:col-span-2 space-y-6">
+            
+            <div class="bg-white rounded-3xl shadow-sm border border-slate-200/80 p-6 relative overflow-hidden">
+                <div class="absolute top-0 left-0 w-full h-1.5 bg-gradient-to-r from-blue-600 via-purple-600 to-amber-500"></div>
+                <h3 class="text-slate-500 font-bold text-xs tracking-wider uppercase mb-5 flex items-center">
+                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-ping mr-2"></span> Sedang Dilayani Saat Ini
+                </h3>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+                    <div class="bg-gradient-to-b from-blue-50 to-white border border-blue-100 rounded-2xl p-4 text-center transition-all hover:shadow-md">
+                        <p class="text-[10px] text-blue-700 font-bold tracking-wider mb-2">1. KTP-EL</p>
+                        <div class="bg-blue-600 text-white font-mono text-2xl font-extrabold py-1.5 rounded-xl shadow-sm shadow-blue-600/20" id="current-loket1">K-12</div>
+                    </div>
+                    <div class="bg-gradient-to-b from-teal-50 to-white border border-teal-100 rounded-2xl p-4 text-center transition-all hover:shadow-md">
+                        <p class="text-[10px] text-teal-700 font-bold tracking-wider mb-2">2. KELUARGA</p>
+                        <div class="bg-teal-600 text-white font-mono text-2xl font-extrabold py-1.5 rounded-xl shadow-sm shadow-teal-600/20" id="current-loket2">B-04</div>
+                    </div>
+                    <div class="bg-gradient-to-b from-purple-50 to-white border border-purple-100 rounded-2xl p-4 text-center transition-all hover:shadow-md">
+                        <p class="text-[10px] text-purple-700 font-bold tracking-wider mb-2">3. AKTA SIPIL</p>
+                        <div class="bg-purple-600 text-white font-mono text-2xl font-extrabold py-1.5 rounded-xl shadow-sm shadow-purple-600/20" id="current-loket3">A-08</div>
+                    </div>
+                    <div class="bg-gradient-to-b from-amber-50 to-white border border-amber-100 rounded-2xl p-4 text-center transition-all hover:shadow-md">
+                        <p class="text-[10px] text-amber-700 font-bold tracking-wider mb-2">4. KIA & LEGAL</p>
+                        <div class="bg-amber-600 text-white font-mono text-2xl font-extrabold py-1.5 rounded-xl shadow-sm shadow-amber-600/20" id="current-loket4">L-02</div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="section-form" class="bg-white rounded-3xl shadow-sm border border-slate-200/80 p-6">
+                <div class="flex items-center justify-between border-b border-slate-100 pb-4 mb-5">
+                    <h3 class="text-slate-800 font-extrabold text-base flex items-center">
+                        <i class="fa-solid fa-qrcode text-blue-600 mr-2.5"></i> Ambil Nomor Antrean dari HP
+                    </h3>
+                    <span class="bg-blue-50 text-blue-700 text-[11px] font-bold px-3 py-1 rounded-full"><i class="fa-solid fa-bolt mr-1"></i> Instan Tanpa Login</span>
+                </div>
+                <form id="form-booking" class="space-y-4">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1.5 tracking-wide">Nomor Induk Kependudukan (NIK)</label>
+                            <input type="number" id="input-nik" required placeholder="16 Digit NIK sesuai KTP" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:ring-4 focus:ring-blue-500/10 focus:border-blue-600 focus:bg-white transition-all font-mono">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1.5 tracking-wide">Nama Lengkap Pemohon</label>
+                            <input type="text" id="input-nama" required placeholder="Nama lengkap sesuai KTP" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:ring-4 focus:ring-blue-500/10 focus:border-blue-600 focus:bg-white transition-all">
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1.5 tracking-wide">Pilih Loket Layanan Capil</label>
+                            <select id="input-layanan" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:ring-4 focus:ring-blue-500/10 focus:border-blue-600 focus:bg-white transition-all">
+                                <option value="K">Loket 1 - Perekaman & Cetak KTP-el</option>
+                                <option value="B">Loket 2 - Penerbitan Kartu Keluarga (KK)</option>
+                                <option value="A">Loket 3 - Akta Kelahiran & Kematian</option>
+                                <option value="L">Loket 4 - Kartu Identitas Anak (KIA) & Legalisir</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1.5 tracking-wide">Pilih Sesi Kedatangan</label>
+                            <select id="input-sesi" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:ring-4 focus:ring-blue-500/10 focus:border-blue-600 focus:bg-white transition-all">
+                                <option value="Sesi Pagi (08:00 - 10:00)">Sesi Pagi (08:00 - 10:00)</option>
+                                <option value="Sesi Siang (10:00 - 12:00)">Sesi Siang (10:00 - 12:00)</option>
+                                <option value="Sesi Sore (13:00 - 15:30)">Sesi Sore (13:00 - 15:30)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button type="submit" class="w-full bg-gradient-to-r from-blue-700 to-indigo-700 hover:from-blue-800 hover:to-indigo-800 text-white font-bold py-3.5 rounded-xl shadow-lg shadow-blue-700/20 transition-all text-sm mt-4 tracking-wide transform active:scale-[0.99]">
+                        Ambil Tiket Antrean Capil <i class="fa-solid fa-arrow-right-to-bracket ml-1.5"></i>
+                    </button>
+                </form>
+            </div>
+
+            <div id="section-tiket" class="hidden bg-gradient-to-br from-emerald-600 to-teal-700 border border-emerald-500 rounded-3xl p-6 text-center text-white shadow-xl relative overflow-hidden animate-fade-in">
+                <i class="fa-solid fa-circle-check text-emerald-200 text-5xl mb-2 animate-bounce"></i>
+                <h4 class="font-extrabold text-xl mb-1">Tiket Berhasil Diterbitkan!</h4>
+                <p class="text-xs text-emerald-100/80 mb-5">Simpan halaman ini untuk proses verifikasi di loket.</p>
+                
+                <div class="bg-white text-slate-800 border-2 border-dashed border-slate-200 max-w-xs mx-auto rounded-2xl p-5 shadow-lg relative">
+                    <div class="absolute -left-3 top-1/2 -mt-3 w-6 h-6 bg-emerald-600 rounded-full"></div>
+                    <div class="absolute -right-3 top-1/2 -mt-3 w-6 h-6 bg-emerald-600 rounded-full"></div>
+
+                    <p id="tiket-layanan" class="text-xs font-bold text-slate-400 tracking-widest uppercase">LOKET 1</p>
+                    <p id="tiket-nomor" class="text-6xl font-black text-blue-900 font-mono my-4 tracking-tighter">K-13</p>
+                    <p id="tiket-nama" class="text-base font-bold text-slate-800 truncate">Nama Pemohon</p>
+                    <p id="tiket-nik" class="text-xs text-slate-400 font-mono mt-0.5">NIK: 32730000000000</p>
+                    <hr class="my-4 border-dashed border-slate-200">
+                    <div class="w-28 h-28 bg-slate-50 mx-auto rounded-xl flex items-center justify-center border border-slate-100 mb-3 shadow-inner">
+                        <i class="fa-solid fa-qrcode text-6xl text-slate-800"></i>
+                    </div>
+                    <div class="bg-amber-50 text-amber-800 rounded-xl py-2 px-3 text-xs font-semibold" id="tiket-sesi">
+                        Sesi Jam Kedatangan
+                    </div>
+                </div>
+                <button onclick="resetForm()" class="mt-5 text-xs font-bold text-emerald-100 underline hover:text-white transition-all">
+                    <i class="fa-solid fa-rotate-left mr-1"></i> Ambil Tiket Baru
+                </button>
+            </div>
+
+        </div>
+
+        <div class="lg:col-span-1">
+            <div class="bg-slate-900 text-slate-100 rounded-3xl shadow-xl p-6 border border-slate-800 sticky top-6">
+                <div class="flex items-center justify-between border-b border-slate-800 pb-4 mb-4">
+                    <h3 class="font-bold text-xs tracking-wider uppercase text-slate-400 flex items-center">
+                        <i class="fa-solid fa-headset text-amber-500 mr-2.5"></i> Dashboard Operator Capil
+                    </h3>
+                    <span class="bg-emerald-500/10 text-emerald-400 text-[9px] font-bold tracking-widest px-2.5 py-0.5 rounded-full border border-emerald-500/20 uppercase">Online</span>
+                </div>
+                
+                <div class="space-y-4">
+                    <div class="bg-slate-800/40 border border-slate-800 p-3.5 rounded-2xl flex flex-col justify-between">
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="text-xs font-bold text-slate-300">Meja 1 - KTP-el</span>
+                            <span class="font-mono text-xs text-slate-500" id="counter-loket1">Antrean: K-12</span>
+                        </div>
+                        <div class="grid grid-cols-2 gap-2">
+                            <button onclick="nextQueue('loket1', 'K')" class="bg-blue-600 hover:bg-blue-500 font-bold text-white py-2 rounded-xl text-xs transition-all shadow-md shadow-blue-600/10 active:scale-95"><i class="fa-solid fa-volume-high mr-1"></i> Panggil</button>
+                            <button onclick="skipQueue('loket1', 'K')" class="bg-slate-800 hover:bg-slate-700 border border-slate-700 font-semibold text-slate-400 py-2 rounded-xl text-xs transition-all">Lewati</button>
+                        </div>
+                    </div>
+                    <div class="bg-slate-800/40 border border-slate-800 p-3.5 rounded-2xl flex flex-col justify-between">
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="text-xs font-bold text-slate-300">Meja 2 - Kartu Keluarga</span>
+                            <span class="font-mono text-xs text-slate-500" id="counter-loket2">Antrean: B-04</span>
+                        </div>
+                        <div class="grid grid-cols-2 gap-2">
+                            <button onclick="nextQueue('loket2', 'B')" class="bg-teal-600 hover:bg-teal-500 font-bold text-white py-2 rounded-xl text-xs transition-all shadow-md shadow-teal-600/10 active:scale-95"><i class="fa-solid fa-volume-high mr-1"></i> Panggil</button>
+                            <button onclick="skipQueue('loket2', 'B')" class="bg-slate-800 hover:bg-slate-700 border border-slate-700 font-semibold text-slate-400 py-2 rounded-xl text-xs transition-all">Lewati</button>
+                        </div>
+                    </div>
+                    <div class="bg-slate-800/40 border border-slate-800 p-3.5 rounded-2xl flex flex-col justify-between">
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="text-xs font-bold text-slate-300">Meja 3 - Akta Catatan Sipil</span>
+                            <span class="font-mono text-xs text-slate-500" id="counter-loket3">Antrean: A-08</span>
+                        </div>
+                        <div class="grid grid-cols-2 gap-2">
+                            <button onclick="nextQueue('loket3', 'A')" class="bg-purple-600 hover:bg-purple-500 font-bold text-white py-2 rounded-xl text-xs transition-all shadow-md shadow-purple-600/10 active:scale-95"><i class="fa-solid fa-volume-high mr-1"></i> Panggil</button>
+                            <button onclick="skipQueue('loket3', 'A')" class="bg-slate-800 hover:bg-slate-700 border border-slate-700 font-semibold text-slate-400 py-2 rounded-xl text-xs transition-all">Lewati</button>
+                        </div>
+                    </div>
+                    <div class="bg-slate-800/40 border border-slate-800 p-3.5 rounded-2xl flex flex-col justify-between">
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="text-xs font-bold text-slate-300">Meja 4 - KIA / Legalisir</span>
+                            <span class="font-mono text-xs text-slate-500" id="counter-loket4">Antrean: L-02</span>
+                        </div>
+                        <div class="grid grid-cols-2 gap-2">
+                            <button onclick="nextQueue('loket4', 'L')" class="bg-amber-600 hover:bg-amber-500 font-bold text-white py-2 rounded-xl text-xs transition-all shadow-md shadow-amber-600/10 active:scale-95"><i class="fa-solid fa-volume-high mr-1"></i> Panggil</button>
+                            <button onclick="skipQueue('loket4', 'L')" class="bg-slate-800 hover:bg-slate-700 border border-slate-700 font-semibold text-slate-400 py-2 rounded-xl text-xs transition-all">Lewati</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <footer class="bg-white border-t border-slate-200 text-center py-4 text-xs text-slate-400 font-medium">
+        &copy; 2026 Proyek Dashboard Aplikasi SABAR Premium - Sistem Integrasi Layanan Administrasi Kependudukan (Disdukcapil).
+    </footer>
+
+    <script>
+        let currentNumbers = { loket1: 12, loket2: 4, loket3: 8, loket4: 2 };
+        let nextTicketSequence = { K: 13, B: 5, A: 9, L: 3 };
+
+        // Real-time Jam Monitor
+        setInterval(() => {
+            const now = new Date();
+            document.getElementById('live-time').innerText = now.toLocaleTimeString('id-ID');
+        }, 1000);
+
+        // Alur Booking Form Submit
+        document.getElementById('form-booking').addEventListener('submit', function(e) {
+            e.preventDefault(); 
+            
+            const nik = document.getElementById('input-nik').value;
+            const nama = document.getElementById('input-nama').value;
+            const kodeLayanan = document.getElementById('input-layanan').value;
+            const sesi = document.getElementById('input-sesi').value;
+            
+            let nomorUrut = nextTicketSequence[kodeLayanan];
+            let nomorStruk = `${kodeLayanan}-${String(nomorUrut).padStart(2, '0')}`;
+
+            let namaLayananPilihan = '';
+            if (kodeLayanan === 'K') namaLayananPilihan = 'LOKET 1 (KTP-EL)';
+            else if (kodeLayanan === 'B') namaLayananPilihan = 'LOKET 2 (KARTU KELUARGA)';
+            else if (kodeLayanan === 'A') namaLayananPilihan = 'LOKET 3 (AKTA LAHIR/MATI)';
+            else if (kodeLayanan === 'L') namaLayananPilihan = 'LOKET 4 (KIA & LEGALISIR)';
+
+            document.getElementById('tiket-layanan').innerText = namaLayananPilihan;
+            document.getElementById('tiket-nomor').innerText = nomorStruk;
+            document.getElementById('tiket-nama').innerText = nama;
+            document.getElementById('tiket-nik').innerText = 'NIK: ' + nik;
+            document.getElementById('tiket-sesi').innerText = sesi;
+
+            document.getElementById('section-form').classList.add('hidden');
+            document.getElementById('section-tiket').classList.remove('hidden');
+            
+            nextTicketSequence[kodeLayanan]++;
+        });
+
+        function resetForm() {
+            document.getElementById('form-booking').reset();
+            document.getElementById('section-tiket').classList.add('hidden');
+            document.getElementById('section-form').classList.remove('hidden');
+        }
+
+        // Fungsi Panggil Antrean dengan Web Speech API Suara Natural Indonesia
+        function nextQueue(loketId, kode) {
+            currentNumbers[loketId]++; 
+            let formattedNumber = `${kode}-${String(currentNumbers[loketId]).padStart(2, '0')}`;
+            
+            document.getElementById(`current-${loketId}`).innerText = formattedNumber;
+            document.getElementById(`counter-${loketId}`).innerText = `Antrean: ${formattedNumber}`;
+
+            // Standar Ejaan Audio Indonesia
+            let pelafalanHuruf = kode;
+            if(kode === 'K') pelafalanHuruf = 'Ká';
+            if(kode === 'B') pelafalanHuruf = 'Bé';
+            if(kode === 'A') pelafalanHuruf = 'Á';
+            if(kode === 'L') pelafalanHuruf = 'Él';
+
+            let nomorLoketAudio = '';
+            if(loketId === 'loket1') nomorLoketAudio = 'Satu';
+            else if(loketId === 'loket2') nomorLoketAudio = 'Dua';
+            else if(loketId === 'loket3') nomorLoketAudio = 'Tiga';
+            else if(loketId === 'loket4') nomorLoketAudio = 'Empat';
+
+            let ucapan = `Nomor Antrean ${pelafalanHuruf}, ${currentNumbers[loketId]}, silakan menuju loket ${nomorLoketAudio}`;
+            let speech = new SpeechSynthesisUtterance(ucapan);
+            speech.lang = 'id-ID';
+            speech.rate = 0.95; // Sedikit diperlambat agar lebih jelas di speaker kantor
+            window.speechSynthesis.speak(speech);
+        }
+
+        function skipQueue(loketId, kode) {
+            alert(`Nomor antrean ${kode}-${String(currentNumbers[loketId]).padStart(2, '0')} ditandai dilewati.`);
+            nextQueue(loketId, kode);
+        }
+    </script>
+</body>
+</html>
